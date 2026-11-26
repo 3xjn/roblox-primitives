@@ -11,7 +11,7 @@ The setters receive accepted values and native focus changes. `configure`
 replaces its options, `reset` clears validation and interaction state, and
 `destroy` releases callbacks and pending work. `getSnapshot()` returns nil after
 destruction. Asynchronous validation and debouncing use injected providers;
-there is no native input creation or recurring check. See [Fields](../../docs/fields.md)
+there is no native input creation or recurring check. See Fields
 for integration and remaining form/control limits.
 
 ## Focus delegates
@@ -22,7 +22,7 @@ TextBox on press through `focusTextInput`, or activates an existing bound
 GuiButton on pointer release through `activateButton`. Other control types
 need an explicit action.
 It has no CSS/React dependency and creates no native widgets. See the
-[label contract](../../docs/labels.md) for setup, lifetime and verified scope.
+label contract for setup, lifetime and verified scope.
 
 `scope.bindFocusDelegate(source, options)` routes primary mouse-down and touch
 begin events from an existing GuiObject to a supplied focus action. It creates
@@ -156,7 +156,7 @@ without writing properties or loading assets itself. Components own fallback
 visibility and attributes. Source generations guard application error reports;
 `getState`, `setError` and `destroy` expose that contract.
 
-See [image loading](../../docs/image-loading.md) for native failure handling,
+See image loading for native failure handling,
 source-identity limits, cleanup, CSS target binding and pending runtime checks.
 
 ## Buttons
@@ -190,7 +190,7 @@ and physical keyboard/gamepad/window-event behavior remain unqualified.
 `scope.createSelectionModel(options)` shares accepted keyed values across
 controls. It supports controlled/uncontrolled single or multiple selection,
 empty-selection policy and disabled/read-only requests. It does not bind input
-or choose focus. See [grouped selection](../../docs/selection.md) and the typed
+or choose focus. See grouped selection and the typed
 `examples/NativeSelectionGroup.luau` composition.
 
 `scope.bindToggle(guiButton, options)` reuses the button adapter and adds a
@@ -200,7 +200,7 @@ activation details. Use `setValue`, `setReadOnly` and `setDisabled` for updates.
 
 State contains the boolean `value`, `readOnly` and the separate native button
 `interaction` snapshot. Components own indicators, attributes and semantic
-roles. See [toggle behavior](../../docs/toggles.md) for ownership, lifecycle,
+roles. See toggle behavior for ownership, lifecycle,
 controlled updates and runtime limitations.
 
 ## Text inputs
@@ -232,7 +232,7 @@ The owned properties are `Active`, `Selectable`, `Interactable`, `TextEditable` 
 
 `getState()` returns a copied current snapshot or nil after teardown. Destroying the binding disconnects listeners, cancels pending notifications and conditionally restores owned properties. Text and cursor positions are not restored, and an existing surviving TextBox is not forcibly blurred during binding removal. Destroying the native TextBox releases the binding without restoration. Scopes release text inputs after focus groups/stacks and before shared input listeners. A single native TextBox can have only one text-input behavior owner across scopes. As with buttons, identical external property writes cannot be distinguished from owned values during restoration.
 
-Native editing, IME composition, platform keyboard behavior, selection preservation during component-controlled text updates, filtering, validation, form submission and browser accessibility remain incomplete or unverified. The CSS scene now has a bounded [editable-target path](../../docs/native-controls.md#editable-targets), with fixed layout, native text rendering and explicit controlled/default values. `examples/BindCssTextInput.luau` shows a target binder. These adapters do not establish a complete Coss Input port or browser editing equivalence.
+Native editing, IME composition, platform keyboard behavior, selection preservation during component-controlled text updates, filtering, validation, form submission and browser accessibility remain incomplete or unverified. The CSS scene now has a bounded editable-target path, with fixed layout, native text rendering and explicit controlled/default values. `examples/BindCssTextInput.luau` shows a target binder. These adapters do not establish a complete Coss Input port or browser editing equivalence.
 
 ## CSS and React
 
@@ -298,7 +298,7 @@ Selection references: [native selection groups](https://create.roblox.com/docs/r
 
 Editing references: [native TextBox](https://create.roblox.com/docs/reference/engine/classes/TextBox), [Roblox's TextBox API source](https://github.com/Roblox/creator-docs/blob/main/content/en-us/reference/engine/classes/TextBox.yaml).
 
-The experimental Coss Input now has bounded Studio native-Backspace, read-only, disabled/focus and controlled/uncontrolled observations. It supplies the consuming renderer’s synchronous event boundary for controlled requests. See the [Coss integration](../coss/README.md#input-integration); this does not establish complete native editing or browser parity.
+The experimental Coss Input now has bounded Studio native-Backspace, read-only, disabled/focus and controlled/uncontrolled observations. It supplies the consuming renderer’s synchronous event boundary for controlled requests. See the [Coss integration](https://github.com/3xjn/roblox-coss#input-integration); this does not establish complete native editing or browser parity.
 
 ## Repository setup
 
